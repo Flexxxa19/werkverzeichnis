@@ -148,6 +148,7 @@ body {
     flex-shrink: 0;
 }
 
+
 .daten__feld dd {
     font-size: 0.8rem;
     line-height: 1.4;
@@ -157,11 +158,13 @@ body {
     align-items: flex-start;
 }
 
-/* Leere Kacheln: "–" zentriert und gedimmt */
+.daten__feld--leer .daten__feld dd,
 .daten__feld--leer dd {
+    flex: 1;
+    display: flex;
     align-items: center;
     justify-content: center;
-    color: #bbb;
+    color: #888 !important;
     font-size: 1rem;
 }
 
