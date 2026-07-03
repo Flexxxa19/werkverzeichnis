@@ -406,6 +406,22 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+          -
+            dateAdded: '2026-06-23T20:44:42+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d822ce08-102a-4f82-b165-66db0a4c4e58 # Ausstellung
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 732c3066-1d2e-496a-829d-50a44d31d990
+            userCondition: null
+            warning: null
+            width: 100
         name: Daten
         uid: bc68e604-fd08-4370-a056-63962657f11e
         userCondition: null

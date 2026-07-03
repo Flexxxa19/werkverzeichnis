@@ -49,7 +49,7 @@ body {
     margin-top: 1em;
 }
 
-/* ---------- Bühne (äußere Hülle mit Platz für Dreiecke) ---------- */
+/* ---------- Bühne ---------- */
 .werk__buehne {
     position: relative;
     margin: 0 52px;
@@ -59,7 +59,6 @@ body {
 .werk__medien {
     position: relative;
     margin-bottom: 40px;
-    min-height: 400px;
     overflow: hidden;
 }
 
@@ -81,24 +80,92 @@ body {
     grid-template-columns: 1fr;
 }
 
+/* ---------- Daten-Grid ---------- */
 .werk__daten {
     position: absolute;
     inset: 0;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 28px 24px;
-    align-content: center;
-    padding: 40px;
-    background: rgba(255, 255, 255, 0.7);
+    grid-template-rows: repeat(4, 1fr) auto;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.35);
     opacity: 0;
     transition: opacity 0.4s ease;
 }
 
 .werk__medien--mehrbild .werk__daten {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px 80px;
+    gap: 8px;
 }
 
+/* Feste Grid-Positionen – Zeile 1 */
+.daten__feld--kategorie         { grid-column: 1; grid-row: 1; }
+.daten__feld--technik           { grid-column: 2; grid-row: 1; }
+.daten__feld--chrominanz        { grid-column: 3; grid-row: 1; }
+.daten__feld--material          { grid-column: 4; grid-row: 1; }
+
+/* Feste Grid-Positionen – Zeile 2 */
+.daten__feld--dauer             { grid-column: 1; grid-row: 2; }
+.daten__feld--erhaltungszustand { grid-column: 2; grid-row: 2; }
+.daten__feld--besitz            { grid-column: 3; grid-row: 2; }
+.daten__feld--standort          { grid-column: 4; grid-row: 2; }
+
+/* Feste Grid-Positionen – Zeile 3 */
+.daten__feld--auszeichnung      { grid-column: 1; grid-row: 3; }
+.daten__feld--rechteverwertung  { grid-column: 2; grid-row: 3; }
+.daten__feld--rechtenachweise   { grid-column: 3; grid-row: 3; }
+.daten__feld--foerderung        { grid-column: 4; grid-row: 3; }
+
+/* Feste Grid-Positionen – Zeile 4 */
+.daten__feld--dokumente         { grid-column: 1; grid-row: 4; }
+.daten__feld--urband            { grid-column: 2; grid-row: 4; }
+.daten__feld--ausstellung       { grid-column: 3; grid-row: 4; }
+.daten__feld--werkquerverweis   { grid-column: 4; grid-row: 4; }
+
+/* Fließende Felder */
+.daten__feld--fliessend {
+    grid-column: auto;
+    grid-row: 5;
+}
+
+/* ---------- Kachel ---------- */
+.daten__feld {
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+    padding: 10px 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.daten__feld dt {
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: #555;
+    flex-shrink: 0;
+}
+
+.daten__feld dd {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #1a1a1a;
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Leere Kacheln: "–" zentriert und gedimmt */
+.daten__feld--leer dd {
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    font-size: 1rem;
+}
+
+/* ---------- Hover / Pin ---------- */
 .werk__medien:hover .werk__daten {
     opacity: 1;
 }
@@ -107,18 +174,7 @@ body {
     filter: blur(6px);
 }
 
-.daten__feld dt {
-    font-weight: 700;
-    font-size: 0.8rem;
-    margin-bottom: 4px;
-}
-
-.daten__feld dd {
-    font-size: 0.85rem;
-    line-height: 1.4;
-}
-
-/* ---------- Pin / Daten anheften ---------- */
+/* ---------- Pin ---------- */
 .werk__pin {
     position: absolute;
     top: 16px;
@@ -198,4 +254,14 @@ body {
 
 .werk__blaettern--weiter {
     right: -52px;
+}
+
+/* ---------- Ausstellung ---------- */
+.ausstellung__eintrag {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.ausstellung__eintrag:last-child {
+    margin-bottom: 0;
 }

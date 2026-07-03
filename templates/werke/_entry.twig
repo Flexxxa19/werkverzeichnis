@@ -50,25 +50,106 @@
       </button>
 
       <dl class="werk__daten">
-        {% if entry.kategorie.value %}<div class="daten__feld"><dt>Kategorie</dt><dd>{{ entry.kategorie.label }}</dd></div>{% endif %}
-        {% if entry.technik %}<div class="daten__feld"><dt>Technik</dt><dd>{{ entry.technik }}</dd></div>{% endif %}
-        {% if entry.chrominanz %}<div class="daten__feld"><dt>Chrominanz</dt><dd>{{ entry.chrominanz }}</dd></div>{% endif %}
-        {% if entry.material %}<div class="daten__feld"><dt>Material</dt><dd>{% for zeile in entry.material|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
-        {% if entry.dauer %}<div class="daten__feld"><dt>Dauer</dt><dd>{{ entry.dauer }}</dd></div>{% endif %}
-        {% if entry.audio %}<div class="daten__feld"><dt>Audio</dt><dd>{{ entry.audio }}</dd></div>{% endif %}
-        {% if entry.erhaltungszustand %}<div class="daten__feld"><dt>Erhaltungszustand</dt><dd>{{ entry.erhaltungszustand }}</dd></div>{% endif %}
-        {% if entry.auszeichnung %}<div class="daten__feld"><dt>Auszeichnung</dt><dd>{{ entry.auszeichnung }}</dd></div>{% endif %}
-        {% if entry.besitz %}<div class="daten__feld"><dt>Besitz</dt><dd>{{ entry.besitz }}</dd></div>{% endif %}
-        {% if entry.standort %}<div class="daten__feld"><dt>Standort</dt><dd>{{ entry.standort }}</dd></div>{% endif %}
-        {% if entry.rechteverwertung %}<div class="daten__feld"><dt>Rechteverwertung</dt><dd>{{ entry.rechteverwertung }}</dd></div>{% endif %}
-        {% if entry.rechtenachweise %}<div class="daten__feld"><dt>Rechtenachweise</dt><dd>{{ entry.rechtenachweise }}</dd></div>{% endif %}
-        {% if entry.dokumente %}<div class="daten__feld"><dt>Dokumente</dt><dd>{% for zeile in entry.dokumente|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
-        {% if entry.urband %}<div class="daten__feld"><dt>Urband</dt><dd>{{ entry.urband }}</dd></div>{% endif %}
-        {% if entry.foerderung %}<div class="daten__feld"><dt>Förderung</dt><dd>{{ entry.foerderung }}</dd></div>{% endif %}
-        {% if entry.speichermedium %}<div class="daten__feld"><dt>Speichermedium</dt><dd>{{ entry.speichermedium }}</dd></div>{% endif %}
-        {% if entry.mitwirkende %}<div class="daten__feld"><dt>Mitwirkende</dt><dd>{% for zeile in entry.mitwirkende|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
-        {% if entry.wettbewerb %}<div class="daten__feld"><dt>Wettbewerb</dt><dd>{{ entry.wettbewerb }}</dd></div>{% endif %}
-      </dl>
+
+        {# Zeile 1: Kernfelder #}
+        <div class="daten__feld daten__feld--kategorie {% if not entry.kategorie.value %}daten__feld--leer{% endif %}">
+          <dt>Kategorie</dt>
+          <dd>{{ entry.kategorie.value ? entry.kategorie.label : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--technik {% if not entry.technik %}daten__feld--leer{% endif %}">
+          <dt>Technik</dt>
+          <dd>{{ entry.technik ? entry.technik : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--chrominanz {% if not entry.chrominanz %}daten__feld--leer{% endif %}">
+          <dt>Chrominanz</dt>
+          <dd>{{ entry.chrominanz ? entry.chrominanz : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--material {% if not entry.material %}daten__feld--leer{% endif %}">
+          <dt>Material</dt>
+          <dd>{% if entry.material %}{% for zeile in entry.material|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}–{% endif %}</dd>
+        </div>
+
+        {# Zeile 2: Physische Angaben #}
+        <div class="daten__feld daten__feld--dauer {% if not entry.dauer %}daten__feld--leer{% endif %}">
+          <dt>Dauer</dt>
+          <dd>{{ entry.dauer ? entry.dauer : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--erhaltungszustand {% if not entry.erhaltungszustand %}daten__feld--leer{% endif %}">
+          <dt>Erhaltungszustand</dt>
+          <dd>{{ entry.erhaltungszustand ? entry.erhaltungszustand : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--besitz {% if not entry.besitz %}daten__feld--leer{% endif %}">
+          <dt>Besitz</dt>
+          <dd>{{ entry.besitz ? entry.besitz : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--standort {% if not entry.standort %}daten__feld--leer{% endif %}">
+          <dt>Standort</dt>
+          <dd>{{ entry.standort ? entry.standort : '–' }}</dd>
+        </div>
+
+        {# Zeile 3: Rechtliches #}
+        <div class="daten__feld daten__feld--auszeichnung {% if not entry.auszeichnung %}daten__feld--leer{% endif %}">
+          <dt>Auszeichnung</dt>
+          <dd>{{ entry.auszeichnung ? entry.auszeichnung : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--rechteverwertung {% if not entry.rechteverwertung %}daten__feld--leer{% endif %}">
+          <dt>Rechteverwertung</dt>
+          <dd>{{ entry.rechteverwertung ? entry.rechteverwertung : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--rechtenachweise {% if not entry.rechtenachweise %}daten__feld--leer{% endif %}">
+          <dt>Rechtenachweise</dt>
+          <dd>{{ entry.rechtenachweise ? entry.rechtenachweise : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--foerderung {% if not entry.foerderung %}daten__feld--leer{% endif %}">
+          <dt>Förderung</dt>
+          <dd>{{ entry.foerderung ? entry.foerderung : '–' }}</dd>
+        </div>
+
+        {# Zeile 4: Dokumente und Verweise #}
+        <div class="daten__feld daten__feld--dokumente {% if not entry.dokumente %}daten__feld--leer{% endif %}">
+          <dt>Dokumente</dt>
+          <dd>{% if entry.dokumente %}{% for zeile in entry.dokumente|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}–{% endif %}</dd>
+        </div>
+        <div class="daten__feld daten__feld--urband {% if not entry.urband %}daten__feld--leer{% endif %}">
+          <dt>Urband</dt>
+          <dd>{{ entry.urband ? entry.urband : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--ausstellung {% if not entry.ausstellung|length %}daten__feld--leer{% endif %}">
+          <dt>Ausstellung</dt>
+          <dd>{% if entry.ausstellung|length %}{% for eintrag in entry.ausstellung.all() %}<span class="ausstellung__eintrag">{{- eintrag.bezeichnung -}}{% if eintrag.ort %}, {{ eintrag.ort }}{% endif %}{% if eintrag.jahr_ausstellung %}, {{ eintrag.jahr_ausstellung }}{% endif %}{% if eintrag.typ %}, {{ eintrag.typ }}{% endif %}</span>{% endfor %}{% else %}–{% endif %}</dd>
+        </div>
+        <div class="daten__feld daten__feld--werkquerverweis daten__feld--leer">
+          <dt>Werkquerverweis</dt>
+          <dd>–</dd>
+        </div>
+
+        {# Fließende Zeile: seltene Felder – nur wenn ausgefüllt #}
+        {% if entry.audio %}
+          <div class="daten__feld daten__feld--fliessend">
+            <dt>Audio</dt>
+            <dd>{{ entry.audio }}</dd>
+          </div>
+        {% endif %}
+        {% if entry.speichermedium %}
+          <div class="daten__feld daten__feld--fliessend">
+            <dt>Speichermedium</dt>
+            <dd>{{ entry.speichermedium }}</dd>
+          </div>
+        {% endif %}
+        {% if entry.mitwirkende %}
+          <div class="daten__feld daten__feld--fliessend">
+            <dt>Mitwirkende</dt>
+            <dd>{% for zeile in entry.mitwirkende|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>
+          </div>
+        {% endif %}
+        {% if entry.wettbewerb %}
+          <div class="daten__feld daten__feld--fliessend">
+            <dt>Wettbewerb</dt>
+            <dd>{{ entry.wettbewerb }}</dd>
+          </div>
+        {% endif %}
+
+      </dl>{# Ende werk__daten #}
 
     </div>{# Ende werk__medien #}
 
