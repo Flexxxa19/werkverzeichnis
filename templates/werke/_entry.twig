@@ -118,9 +118,17 @@
           <dt>Ausstellung</dt>
           <dd>{% if entry.ausstellung|length %}{% for eintrag in entry.ausstellung.all() %}<span class="ausstellung__eintrag">{{- eintrag.bezeichnung -}}{% if eintrag.ort %}, {{ eintrag.ort }}{% endif %}{% if eintrag.jahr_ausstellung %}, {{ eintrag.jahr_ausstellung }}{% endif %}{% if eintrag.typ %}, {{ eintrag.typ }}{% endif %}</span>{% endfor %}{% else %}–{% endif %}</dd>
         </div>
-        <div class="daten__feld daten__feld--werkquerverweis daten__feld--leer">
+        <div class="daten__feld daten__feld--werkquerverweis {% if not entry.werkquerverweis|length %}daten__feld--leer{% endif %}">
           <dt>Werkquerverweis</dt>
-          <dd>–</dd>
+          <dd>
+            {% if entry.werkquerverweis|length %}
+              {% for werk in entry.werkquerverweis.all() %}
+                <a href="{{ werk.url }}">{{ werk.inventarnummer }} {{ werk.title }}</a>{% if not loop.last %}<br>{% endif %}
+              {% endfor %}
+            {% else %}
+              –
+            {% endif %}
+          </dd>
         </div>
 
         {# Fließende Zeile: seltene Felder – nur wenn ausgefüllt #}

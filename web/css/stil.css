@@ -268,3 +268,14 @@ body {
 .ausstellung__eintrag:last-child {
     margin-bottom: 0;
 }
+
+/* ---------- Werkquerverweis ---------- */
+.daten__feld--werkquerverweis a {
+    color: #1a1a1a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.daten__feld--werkquerverweis a:hover {
+    opacity: 0.6;
+}
