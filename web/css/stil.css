@@ -56,29 +56,37 @@ body {
 }
 
 /* ---------- Bild + Daten-Overlay ---------- */
+
+
 .werk__medien {
     position: relative;
     margin-bottom: 40px;
     overflow: hidden;
+    width: 100%;
 }
 
 .werk__bilder {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.werk__bilder img {
+    gap: 8px;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: filter 0.4s ease;
 }
 
 .werk__bilder:has(img:only-child) {
     grid-template-columns: 1fr;
 }
+
+.werk__medien--mehrbild .werk__bilder {
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.werk__bilder img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.4s ease;
+}
+
 
 /* ---------- Daten-Grid ---------- */
 .werk__daten {
