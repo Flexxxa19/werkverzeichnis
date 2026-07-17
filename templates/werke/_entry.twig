@@ -22,6 +22,8 @@
   {% set vorheriges = entry.getPrev(kriterien) %}
   {% set naechstes = entry.getNext(kriterien) %}
 
+
+  <div class="werk__snap">
   <div class="werk__buehne">
 
     {% if vorheriges %}
@@ -162,6 +164,78 @@
     </div>{# Ende werk__medien #}
 
   </div>{# Ende werk__buehne #}
+</div>{# Ende werk__buehne #}
+
+    <div class="werk__snap-daten">
+      <dl class="werk__daten werk__daten--mobil">
+        <div class="daten__feld daten__feld--kategorie {% if not entry.kategorie.value %}daten__feld--leer{% endif %}">
+          <dt>Kategorie</dt>
+          <dd>{{ entry.kategorie.value ? entry.kategorie.label : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--technik {% if not entry.technik %}daten__feld--leer{% endif %}">
+          <dt>Technik</dt>
+          <dd>{{ entry.technik ? entry.technik : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--chrominanz {% if not entry.chrominanz %}daten__feld--leer{% endif %}">
+          <dt>Chrominanz</dt>
+          <dd>{{ entry.chrominanz ? entry.chrominanz : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--material {% if not entry.material %}daten__feld--leer{% endif %}">
+          <dt>Material</dt>
+          <dd>{% if entry.material %}{% for zeile in entry.material|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}–{% endif %}</dd>
+        </div>
+        <div class="daten__feld daten__feld--dauer {% if not entry.dauer %}daten__feld--leer{% endif %}">
+          <dt>Dauer</dt>
+          <dd>{{ entry.dauer ? entry.dauer : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--erhaltungszustand {% if not entry.erhaltungszustand %}daten__feld--leer{% endif %}">
+          <dt>Erhaltungszustand</dt>
+          <dd>{{ entry.erhaltungszustand ? entry.erhaltungszustand : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--besitz {% if not entry.besitz %}daten__feld--leer{% endif %}">
+          <dt>Besitz</dt>
+          <dd>{{ entry.besitz ? entry.besitz : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--standort {% if not entry.standort %}daten__feld--leer{% endif %}">
+          <dt>Standort</dt>
+          <dd>{{ entry.standort ? entry.standort : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--auszeichnung {% if not entry.auszeichnung %}daten__feld--leer{% endif %}">
+          <dt>Auszeichnung</dt>
+          <dd>{{ entry.auszeichnung ? entry.auszeichnung : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--rechteverwertung {% if not entry.rechteverwertung %}daten__feld--leer{% endif %}">
+          <dt>Rechteverwertung</dt>
+          <dd>{{ entry.rechteverwertung ? entry.rechteverwertung : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--rechtenachweise {% if not entry.rechtenachweise %}daten__feld--leer{% endif %}">
+          <dt>Rechtenachweise</dt>
+          <dd>{{ entry.rechtenachweise ? entry.rechtenachweise : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--foerderung {% if not entry.foerderung %}daten__feld--leer{% endif %}">
+          <dt>Förderung</dt>
+          <dd>{{ entry.foerderung ? entry.foerderung : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--dokumente {% if not entry.dokumente %}daten__feld--leer{% endif %}">
+          <dt>Dokumente</dt>
+          <dd>{% if entry.dokumente %}{% for zeile in entry.dokumente|split('\n') %}{{ zeile|trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}–{% endif %}</dd>
+        </div>
+        <div class="daten__feld daten__feld--urband {% if not entry.urband %}daten__feld--leer{% endif %}">
+          <dt>Urband</dt>
+          <dd>{{ entry.urband ? entry.urband : '–' }}</dd>
+        </div>
+        <div class="daten__feld daten__feld--ausstellung {% if not entry.ausstellung|length %}daten__feld--leer{% endif %}">
+          <dt>Ausstellung</dt>
+          <dd>{% if entry.ausstellung|length %}{% for eintrag in entry.ausstellung.all() %}<span class="ausstellung__eintrag">{{- eintrag.bezeichnung -}}{% if eintrag.ort %}, {{ eintrag.ort }}{% endif %}{% if eintrag.jahr_ausstellung %}, {{ eintrag.jahr_ausstellung }}{% endif %}{% if eintrag.typ %}, {{ eintrag.typ }}{% endif %}</span>{% endfor %}{% else %}–{% endif %}</dd>
+        </div>
+        <div class="daten__feld daten__feld--werkquerverweis daten__feld--leer">
+          <dt>Werkquerverweis</dt>
+          <dd>–</dd>
+        </div>
+      </dl>
+    </div>{# Ende werk__snap-daten #}
+
+  </div>{# Ende werk__snap #}
 
 </article>
 {% endblock %}

@@ -286,3 +286,136 @@ body {
 .daten__feld--werkquerverweis a:hover {
     opacity: 0.6;
 }
+
+/* ========================================
+   RESPONSIVE – MOBILE
+   ======================================== */
+
+/* ========================================
+   RESPONSIVE – MOBILE
+   ======================================== */
+/* ========================================
+   RESPONSIVE – MOBILE
+   ======================================== */
+
+/* Snap-Daten auf Desktop ausblenden */
+.werk__snap-daten {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* Seite: kein Padding oben/unten, Snap übernimmt */
+    .seite {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* Kopf und Beschreibung: Padding wieder herstellen */
+    .werk__kopf {
+        padding: 30px 20px 0;
+        margin-bottom: 20px;
+    }
+
+    .werk__beschreibung {
+        padding: 0 20px;
+        margin-bottom: 20px;
+    }
+
+    /* Snap-Container */
+    .werk__snap {
+        height: 100svh;
+        overflow-y: scroll;
+        scroll-snap-type: y mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Bühne: erste Snap-Seite */
+    .werk__buehne {
+        scroll-snap-align: start;
+        height: 100svh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+    }
+
+    /* Dreiecke ausblenden */
+    .werk__blaettern {
+        display: none;
+    }
+
+    /* Pin ausblenden */
+    .werk__pin {
+        display: none;
+    }
+
+    /* Medien-Hülle */
+    .werk__medien {
+        height: auto;
+        overflow: hidden;
+        width: 100%;
+    }
+
+
+    /* Zweite Snap-Seite: Kacheln */
+    .werk__snap-daten {
+        display: block;
+        scroll-snap-align: start;
+        height: 100svh;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    /* Kachel-Grid auf Mobile */
+    .werk__daten--mobil {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        gap: 8px;
+        height: 100%;
+        align-content: start;
+    }
+
+    /* Feste Positionen für 2-Spalten-Layout */
+    .daten__feld--kategorie         { grid-column: 1; grid-row: 1; }
+    .daten__feld--technik           { grid-column: 2; grid-row: 1; }
+    .daten__feld--chrominanz        { grid-column: 1; grid-row: 2; }
+    .daten__feld--material          { grid-column: 2; grid-row: 2; }
+    .daten__feld--dauer             { grid-column: 1; grid-row: 3; }
+    .daten__feld--erhaltungszustand { grid-column: 2; grid-row: 3; }
+    .daten__feld--besitz            { grid-column: 1; grid-row: 4; }
+    .daten__feld--standort          { grid-column: 2; grid-row: 4; }
+    .daten__feld--auszeichnung      { grid-column: 1; grid-row: 5; }
+    .daten__feld--rechteverwertung  { grid-column: 2; grid-row: 5; }
+    .daten__feld--rechtenachweise   { grid-column: 1; grid-row: 6; }
+    .daten__feld--foerderung        { grid-column: 2; grid-row: 6; }
+    .daten__feld--dokumente         { grid-column: 1; grid-row: 7; }
+    .daten__feld--urband            { grid-column: 2; grid-row: 7; }
+    .daten__feld--ausstellung       { grid-column: 1; grid-row: 8; }
+    .daten__feld--werkquerverweis   { grid-column: 2; grid-row: 8; }
+
+    /* Kacheln */
+    .daten__feld {
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 4px;
+        padding: 8px 10px;
+    }
+
+    .daten__feld dt {
+        font-size: 0.65rem;
+        color: #555;
+    }
+
+    .daten__feld dd {
+        font-size: 0.8rem;
+    }
+
+    /* Typografie */
+    .werk__titel {
+        font-size: 1.4rem;
+    }
+
+}
