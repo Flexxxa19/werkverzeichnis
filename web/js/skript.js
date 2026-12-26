@@ -1,51 +1,65 @@
-// Pin-Funktion (Desktop)
-document.querySelectorAll('.werk__pin').forEach(function (pin) {
-    pin.addEventListener('click', function () {
-        const medien = pin.closest('.werk__medien');
-        medien.classList.toggle('is-pinned');
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ---- Desktop: Pin ----
+    document.querySelectorAll('.werk__pin').forEach(function (pin) {
+        pin.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const medien = pin.closest('.werk__medien');
+            medien.classList.toggle('is-pinned');
+        });
     });
-});
 
-// Tippen auf Bild (Mobile / Touch)
-function isTouchDevice() {
-    return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-}
+    // ---- Mobile erkennen per CSS ----
+    // Wir prüfen ob .werk__mobil position:fixed hat
+    // (das ist nur auf Mobile so gesetzt)
+    function isMobileLayout() {
+        const mobil = document.querySelector('.werk__mobil');
+        if (!mobil) return false;
+        return window.getComputedStyle(mobil).position === 'fixed';
+    }
 
-document.querySelectorAll('.werk__medien').forEach(function (medien) {
-    medien.addEventListener('click', function (e) {
-        // Nur auf Touch-Geräten und nur wenn nicht auf Pin geklickt
-        if (!isTouchDevice()) return;
-        if (e.target.closest('.werk__pin')) return;
-        medien.classList.toggle('is-pinned');
+    // Tap auf Bühne → Daten zeigen
+    document.querySelectorAll('.werk__buehne').forEach(function (buehne) {
+        buehne.addEventListener('click', function (e) {
+            if (!isMobileLayout()) return;
+            const mobil = buehne.closest('.werk__mobil');
+            if (mobil) mobil.classList.add('zeige-daten');
+        });
     });
-});
 
-// Swipe-Navigation (Mobile)
-document.querySelectorAll('.werk__buehne').forEach(function (buehne) {
-    let startX = 0;
-    let startY = 0;
+    // Tap auf Daten → Bild zeigen
+    document.querySelectorAll('.werk__snap-daten').forEach(function (snap) {
+        snap.addEventListener('click', function (e) {
+            if (!isMobileLayout()) return;
+            const mobil = snap.closest('.werk__mobil');
+            if (mobil) mobil.classList.remove('zeige-daten');
+        });
+    });
 
-    buehne.addEventListener('touchstart', function (e) {
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-    }, { passive: true });
+    // ---- Mobile: Swipe zwischen Werken ----
+    document.querySelectorAll('.werk__mobil').forEach(function (mobil) {
+        let startX = 0;
+        let startY = 0;
 
-    buehne.addEventListener('touchend', function (e) {
-        const deltaX = e.changedTouches[0].clientX - startX;
-        const deltaY = e.changedTouches[0].clientY - startY;
+        mobil.addEventListener('touchstart', function (e) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
 
-        // Nur horizontale Swipes auswerten (nicht versehentliches Scrollen)
-        if (Math.abs(deltaX) < 40) return;
-        if (Math.abs(deltaY) > Math.abs(deltaX)) return;
+        mobil.addEventListener('touchend', function (e) {
+            const deltaX = e.changedTouches[0].clientX - startX;
+            const deltaY = e.changedTouches[0].clientY - startY;
+            if (Math.abs(deltaX) < 50) return;
+            if (Math.abs(deltaY) > Math.abs(deltaX)) return;
+            if (mobil.classList.contains('zeige-daten')) return;
+            if (deltaX < 0) {
+                const weiter = document.querySelector('.werk__blaettern--weiter');
+                if (weiter) window.location.href = weiter.href;
+            } else {
+                const zurueck = document.querySelector('.werk__blaettern--zurueck');
+                if (zurueck) window.location.href = zurueck.href;
+            }
+        }, { passive: true });
+    });
 
-        if (deltaX < 0) {
-            // Swipe nach links → nächstes Werk
-            const weiter = document.querySelector('.werk__blaettern--weiter');
-            if (weiter) window.location.href = weiter.href;
-        } else {
-            // Swipe nach rechts → vorheriges Werk
-            const zurueck = document.querySelector('.werk__blaettern--zurueck');
-            if (zurueck) window.location.href = zurueck.href;
-        }
-    }, { passive: true });
 });
